@@ -119,6 +119,8 @@ def sigma_from_factors(factors: dict) -> int:
 
 def sigma(n: int, cache: dict) -> int:
     """Compute sum of divisors of n, using cache."""
+    if n == 1:
+        return 1
     if n in cache:
         return cache[n]
     factors = {}
@@ -130,6 +132,7 @@ def sigma(n: int, cache: dict) -> int:
 def main():
     input_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
     output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    os.makedirs(output_dir, exist_ok=True)
     
     # Find the input file
     in_files = [f for f in os.listdir(input_dir) if f.endswith('.in')]
